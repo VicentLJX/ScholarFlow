@@ -1,0 +1,10 @@
+# ScholarFlow — Coding Agent Instructions
+
+Read `docs/ScholarFlow_开发总纲_v0.2.md` first. It overrides the historical report under `docs/reference/`. The user has deferred high-refresh-rate work; do NOT block initial development on FPS benchmarks. Preserve a replaceable PDF backend and the long-term 120Hz+ goal.
+
+- GitHub first: research real existing implementations before creating or substantially redesigning a module. Record repository URL, pinned revision, source paths, license, dependency implications, verification and reuse decision in `docs/research/` and `docs/adr/`. Never invent search or build results. Do not copy copyleft/unknown-license code without an approved licensing strategy.
+- Rust core, macOS-first, Windows/iPhone/iPad compatibility by design; Tauri 2 + React/TypeScript is the provisional starting stack. Local-first; basic features work offline without API keys or accounts.
+- Modern functionality AND modern interface are mandatory. Use `docs/mockups/` for visual direction, not rigid pixel copying. Implement meaningful interactions and real persistence, not inert buttons or fabricated AI outputs.
+- Inspect working directory and git status; respect existing code and user changes. Keep work inside the project. No public repository, pushes, external deployment, paid calls, system configuration changes, global installs or destructive operations without explicit approval. Never access real libraries or credentials without authorization.
+- Start at G0 then G1a; build a vertical slice of document import, editable metadata, organization, search, persistent attachments and modern library UI. Add only dependencies and modules needed now. Use licensed fixtures and mock network services.
+- Run appropriate formatter, linter, typecheck, tests and build; record actual results and limitations in `docs/progress.md`. Distinguish source inspection, compilation and real-device tests. If a GUI/device/tool is unavailable, say so; do not claim visual or platform verification.

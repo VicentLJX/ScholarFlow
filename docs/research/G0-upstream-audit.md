@@ -1,0 +1,21 @@
+# G0 上游核验
+
+2026-12-10。使用 GitHub 公共搜索、仓库 API、递归提交树和固定 SHA 下的原始文件。日期为所核提交的 UTC 提交日期。下表列出实际查看的 README、许可、依赖与源码入口，以及找到的测试证据。本机独立构建 ScholarFlow，未运行候选仓库的构建和测试。
+
+| 上游及固定版本 | 许可、依赖与实际路径 | 平台与构建测试证据 | 本轮决定 |
+| --- | --- | --- | --- |
+| [Wren · 45f5ccb72922f675194f909dce4e55650c06f482](https://github.com/thewrenapp/wren/tree/45f5ccb72922f675194f909dce4e55650c06f482) · 2026-06-11 | `LICENSE` 为 MIT。`package.json`、`src-tauri/Cargo.toml` 为 Tauri 2、React、SQLx SQLite、PDFium 等。读取 `src-tauri/src/db/connection.rs` 与 `migrations.rs`。README 单列衍生自 Zotero 的 AGPL Connector。 | 早期版，README 目前列 macOS。`npm run tauri:dev`、TypeScript 检查及 macOS 打包说明。树中有 `src-tauri/tests/docparse_e2e.rs`。 | 参考原生壳、文件与数据分离。首版使用 rusqlite，实现范围较小，不引入 OCR、向量和 connector 栈。 |
+| [Rotero · ba56fbb155d8beb4200aa4e0cc5d934f974d315d](https://github.com/PoHsuanLai/rotero/tree/ba56fbb155d8beb4200aa4e0cc5d934f974d315d) · 2026-11-15 | `LICENSE` 为 AGPL-3.0。根 `Cargo.toml` 引入 Dioxus 0.7，独立 `crates/rotero-db/` 和 `crates/rotero-pdf/`。读取 `crates/rotero-pdf/src/attachments.rs`。 | README 列 macOS arm64 实用，Windows/Linux 有 CI 包，移动端规划；`justfile` 与 `.github/workflows/ci.yml`，树中有 `crates/rotero-db/tests/collection_subtree_test.rs`。 | 参考 Rust 分层及数据迁移测试。采用独立实现，不纳入 AGPL 代码。 |
+| [Readest · 8ce4e9a0d9e3115a1b7a398455f1ed00f4635643](https://github.com/readest/readest/tree/8ce4e9a0d9e3115a1b7a398455f1ed00f4635643) · 2026-12-10 | `LICENSE` 为 AGPL-3.0。读取 `apps/readest-app/package.json`、`src-tauri/Cargo.toml`、`src-tauri/src/lib.rs`（后两者均在 app 目录）。Tauri、Next/React、Foliate 与 PDF.js。 | README 列 macOS、Windows、Linux、iOS、Android、Web；构建和测试脚本包括 `test:all`、`test:rust`，树中有 Android E2E 工作流及 `apps/readest-app/e2e/tests/import.spec.ts`。 | 参考阅读器的跨平台边界与测试分层。采用独立实现。 |
+| [Zotero · 8d0b6eaea9346da6b3cd0b55e81f18b9ce62f1bc](https://github.com/zotero/zotero/tree/8d0b6eaea9346da6b3cd0b55e81f18b9ce62f1bc) · 2026-12-09 | GitHub API 返回 NOASSERTION，固定 SHA 的 `COPYING` 明确主代码 AGPLv3。读取 `package.json`、`chrome/content/zotero/xpcom/data/items.js` 与 `resource/schema/system.sql`。依赖 Gecko 与 npm 工具链。 | 桌面 macOS/Windows/Linux。检查 `.github/workflows/ci.yml`，含 `npm run build` 及 `test/runtests.sh` 的数据库/文件用例。 | 参考用户可见的书目信息和附件语义。SQL、源码和界面均独立实现。 |
+| [PDF.js · 07b82fec091a48a97325c58e15893065f124c65d](https://github.com/mozilla/pdf.js/tree/07b82fec091a48a97325c58e15893065f124c65d) · 2026-12-09 | `LICENSE` 为 Apache-2.0。查看 `package.json`、`gulpfile.mjs`、`src/display/api.js` 和 `test/unit/api_spec.js`。Worker 及架构所需资源可本机提供。 | Web 平台，查看构建入口、单元测试源码及测试工作流。原生 Tauri WebView 需要单独验证。 | 采用 [`pdfjs-dist` 5.7.284](https://github.com/mozilla/pdf.js/releases/tag/v5.7.284)，发布提交 [7e5b36c2d572ba82e1e3adeb1c266f0052746c73](https://github.com/mozilla/pdf.js/commit/7e5b36c2d572ba82e1e3adeb1c266f0052746c73)。应用只依赖自有渲染接口。 |
+| [EmbedPDF · 02b0480cbfc9c0e5dbb9ff8fff8903bc871531e8](https://github.com/embedpdf/embed-pdf-viewer/tree/02b0480cbfc9c0e5dbb9ff8fff8903bc871531e8) · 2026-12-08 | API 为 NOASSERTION。按 `LICENSE` 和 `LICENSING.md`，SDK `packages/` 为 Apache-2.0，`cloudpdf/server` 为 FCL-1.0-ALv2；`packages/viewer/react/src/index.ts` 是 React 入口。 | Web、多框架。查看根 `package.json` 的 pnpm/Turbo 构建及 `.github/workflows/engine-conformance.yml`。 | 保留 Apache-2.0 客户端作为替代候选。首版选 PDF.js，FCL 服务端不属于当前模块。 |
+| [Lume 同名候选 · a0820a9187dbf8a963eb2284c567ae69839cce1e](https://github.com/lumehq/lume/tree/a0820a9187dbf8a963eb2284c567ae69839cce1e) · 2025-12-19 | GPL-3.0。README 为 reboot 状态，`Cargo.toml` 和 `crates/lume/src/main.rs` 路径对应 GPUI/Nostr 社交应用。 | 缺少可归属到文献库候选的目标平台、构建及测试证据。按名称和 PDF、Tauri、Zotero 等组合搜索也无法唯一确认旧报告所指项目。 | 暂不进入复用候选，取得旧报告或确切 URL 后复核身份。 |
+
+产品行为参考未转化为任一候选应用的复制实现。引入的软件包及发布核验范围见 [第三方声明](../../THIRD_PARTY_NOTICES.md)。
+
+## 交接包恢复后的 Lume 复核
+
+交接包给出的确切候选是 [LumeResearch/Lume](https://github.com/LumeResearch/Lume)。固定提交为 [2aa5a54df59c1a788078f8cd059b15f4bd45a086](https://github.com/LumeResearch/Lume/tree/2aa5a54df59c1a788078f8cd059b15f4bd45a086)，提交时间为 2026-03-28 UTC。项目 `LICENSE` 为 MIT。README 与依赖清单确认 Tauri 2、React 19、rusqlite、PDFium 和 PDF.js。源码树中确认 `src/components/PdfViewer.tsx`、`src-tauri/src/pdf_handlers.rs`、`src-tauri/src/library_commands.rs` 和 `src-tauri/src/metadata_fetch.rs`。CI 定义前端 Vitest 与 Rust 测试，后者在 Linux 获取 PDFium；README 给出 `npm run tauri dev` 与 `npm run tauri build`，仓库包含 macOS 原生库与发布工作流。本机未编译该候选，也未验证其 Windows/iOS 构建。
+
+Lume 作为阅读交互、分阶段书目检索和原生 PDFium 隔离层的参考。ScholarFlow 当前复用已经在本机验证过的 PDF.js 包和独立实现，不引入 Lume 的原生二进制、网络元数据或翻译路径。上表的 Lume 同名条目保留以记录初次搜索结果。

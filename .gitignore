@@ -1,0 +1,16 @@
+.build-tools/
+node_modules/
+dist/
+src-tauri/target/
+.DS_Store
+public/pdfjs/
+public/notices/
+src-tauri/gen/
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.p12
+*.p8

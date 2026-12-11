@@ -1,0 +1,31 @@
+CREATE TABLE libraries(libraryID INTEGER PRIMARY KEY, type TEXT);
+CREATE TABLE items(itemID INTEGER PRIMARY KEY, itemTypeID INTEGER, libraryID INTEGER, key TEXT);
+CREATE TABLE itemTypesCombined(itemTypeID INTEGER PRIMARY KEY, typeName TEXT);
+CREATE TABLE itemData(itemID INTEGER, fieldID INTEGER, valueID INTEGER);
+CREATE TABLE itemDataValues(valueID INTEGER PRIMARY KEY, value);
+CREATE TABLE fieldsCombined(fieldID INTEGER PRIMARY KEY, fieldName TEXT);
+CREATE TABLE creators(creatorID INTEGER PRIMARY KEY, firstName TEXT, lastName TEXT);
+CREATE TABLE itemCreators(itemID INTEGER, creatorID INTEGER, orderIndex INTEGER);
+CREATE TABLE tags(tagID INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE itemTags(itemID INTEGER, tagID INTEGER);
+CREATE TABLE collections(collectionID INTEGER PRIMARY KEY, collectionName TEXT, parentCollectionID INTEGER, libraryID INTEGER);
+CREATE TABLE collectionItems(itemID INTEGER, collectionID INTEGER);
+CREATE TABLE itemAttachments(itemID INTEGER PRIMARY KEY, parentItemID INTEGER, linkMode INTEGER, contentType TEXT, path TEXT);
+CREATE TABLE deletedItems(itemID INTEGER PRIMARY KEY);
+CREATE TABLE settings(setting TEXT, key TEXT, value);
+INSERT INTO libraries VALUES(1,'user'),(2,'group');
+INSERT INTO itemTypesCombined VALUES(1,'journalArticle'),(2,'attachment'),(3,'note');
+INSERT INTO items VALUES(1,1,1,'ARTICLE1'),(2,2,1,'STORAGE1'),(3,2,1,'STORAGE2'),
+    (4,3,1,'NOTE0001'),(5,1,1,'DELETED1'),(6,1,2,'GRPBOOK1');
+INSERT INTO deletedItems VALUES(5);
+INSERT INTO fieldsCombined VALUES(1,'title'),(2,'date'),(3,'publicationTitle');
+INSERT INTO itemDataValues VALUES(1,'A synthesized study'),(2,'2025-03-25'),(3,'Synthetic journal');
+INSERT INTO itemData VALUES(1,1,1),(1,2,2),(1,3,3);
+INSERT INTO creators VALUES(1,'Alice','Lin'),(2,'Bob','Yu');
+INSERT INTO itemCreators VALUES(1,2,1),(1,1,0);
+INSERT INTO tags VALUES(1,'合成标签');
+INSERT INTO itemTags VALUES(1,1);
+INSERT INTO collections VALUES(1,'研究',NULL,1),(2,'数据',1,1);
+INSERT INTO collectionItems VALUES(1,2);
+INSERT INTO itemAttachments VALUES(2,1,0,'application/pdf','storage:paper.pdf'),
+    (3,1,0,'application/pdf','storage:missing.pdf');
