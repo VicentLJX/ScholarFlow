@@ -34,12 +34,17 @@ jobs:
           rustup override set 1.96.0-x86_64-pc-windows-msvc
           rustc --version --verbose
       - name: Install locked npm dependencies
+        id: npm-install
         run: npm ci
       - name: Run Node tests
         run: npm test
       - name: Build frontend
+        id: frontend
+        if: ${{ !cancelled() && steps.npm-install.outcome == 'success' }}
         run: npm run build
       - name: Run Rust tests (all features)
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
         run: cargo test --locked --all-features --manifest-path src-tauri/Cargo.toml
       - name: Compile Tauri (no installer)
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
         run: npm run tauri -- build --ci --no-bundle --target x86_64-pc-windows-msvc
