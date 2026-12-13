@@ -1,0 +1,45 @@
+name: Windows x64 build check
+
+on:
+  push:
+    branches:
+      - ci/windows-x64-check
+    paths:
+      - .github/workflows/windows-x64-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    name: Windows x64 tests and compile
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Check out the test branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.20.0'
+          package-manager-cache: false
+      - name: Set up Rust MSVC toolchain
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.96.0-x86_64-pc-windows-msvc --profile minimal
+          rustup override set 1.96.0-x86_64-pc-windows-msvc
+          rustc --version --verbose
+      - name: Install locked npm dependencies
+        run: npm ci
+      - name: Run Node tests
+        run: npm test
+      - name: Build frontend
+        run: npm run build
+      - name: Run Rust tests (all features)
+        run: cargo test --locked --all-features --manifest-path src-tauri/Cargo.toml
+      - name: Compile Tauri (no installer)
+        run: npm run tauri -- build --ci --no-bundle --target x86_64-pc-windows-msvc
